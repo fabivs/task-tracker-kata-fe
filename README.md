@@ -91,13 +91,19 @@ Task editing is also simplified: title and description are edited inline rather 
 
 ## Within a Docker container
 
-The `docker-compose.yml` in this repo spins up both the frontend and the backend together.
-It expects the backend repository to be cloned at `../task-tracker-kata-be` relative to this project:
+A `Dockerfile` and `docker-compose.yml` are provided to run the full stack of the services.
+The `docker-compose.yml` runs both the frontend and the backend together and expects the backend
+repository to be cloned at `../task-tracker-kata-be` relative to this project.
 
-
+Run the entire stack with docker using the command:
 ```bash
 docker compose up --build
 ```
 
-The app will be available at `http://localhost:5173`.  
 The backend API will be available at `http://localhost:8080`.
+The frontend website will be available at `http://localhost:5173`.
+
+To stop everything:
+```bash
+docker compose down
+```
