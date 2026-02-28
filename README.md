@@ -17,7 +17,7 @@ You should use the following technologies:
 _Note on Persistence_: Data persistence for tasks can be managed using an in-memory
 data structure or a database depending on your choice and effort required.
 
-The backend and frontend will be two different projects in separate repositories,this is the **Backend application**.
+The backend and frontend will be two different projects in separate repositories,this is the **Frontend application**.
 
 ## Functional requirements
 
@@ -42,13 +42,62 @@ You can also incorporate any additional features you deem appropriate.
 
 # Solution
 
-...
+The solution is a basic frontend project built with:
+
+- **React** + **TypeScript**
+- **Vite** as a build tool
+- **Tailwind CSS**
+
+Vite acts as a proxy to avoid CORS issues from the browser when running the application locally.
+When running with Docker, Nginx is used instead to forward API calls to the backend.
+
+The solution implements a simple type for a Task, defines the api async calls necessary, and then defines a series of basic components used to render tasks in the webpage. There is also a basic filter bar to filter the tasks.
+
+It is possible to view, create, update and delete tasks.
+When it comes to updating them, we can change the title and description, or set them as completed.
 
 ## Differences between actual production code
 
-- tests for the usecases would have to mock the Repository, in order to be Unit tests, in this case was not necessary
-  for the reasons stated above.
+Obviously the biggest simplification that was done is the fact that there is no authentication, and the user that
+owns the task is passed in the form itself manually. In a real production environment we would have authenticated users, and the `user` field inside the task would be populated automatically as well.
 
-# React + TypeScript + Vite
+Task editing is also simplified: title and description are edited inline rather than through a dedicated modal or an edit page.
 
-TODO: add how to run
+# Run the project
+
+## Prerequisites
+
+- Node.js 18+
+- The backend running (see below for configuring the endpoint)
+
+## Local development
+
+1. Install dependencies:
+   ```bash
+   npm install
+   ```
+
+2. Copy the environment file and adjust if needed:
+   ```bash
+   cp .env.example .env
+   ```
+   By default `BACKEND_URL=http://localhost:8080`.
+
+3. Start the dev server:
+   ```bash
+   npm run dev
+   ```
+   The app will be available at `http://localhost:5173`.
+
+## Within a Docker container
+
+The `docker-compose.yml` in this repo spins up both the frontend and the backend together.
+It expects the backend repository to be cloned at `../task-tracker-kata-be` relative to this project:
+
+
+```bash
+docker compose up --build
+```
+
+The app will be available at `http://localhost:5173`.  
+The backend API will be available at `http://localhost:8080`.
