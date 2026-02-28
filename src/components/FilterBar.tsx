@@ -1,3 +1,5 @@
+import { useState, useEffect } from 'react'
+
 interface Filters {
   user: string
   isCompleted: '' | 'true' | 'false'
@@ -10,15 +12,25 @@ interface Props {
 }
 
 export function FilterBar({ filters, onChange }: Props) {
-  function update(field: keyof Filters, value: string) {
-    onChange({ ...filters, [field]: value })
+  const [userInput, setUserInput] = useState(filters.user)
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      onChange({ ...filters, user: userInput })
+    }, 300)
+    return () => clearTimeout(timer)
+  }, [userInput])
+
+  function update(field: Exclude<keyof Filters, 'user'>, value: string) {
+    onChange({ ...filters, user: userInput, [field]: value })
   }
 
   function reset() {
+    setUserInput('')
     onChange({ user: '', isCompleted: '', creationDate: '' })
   }
 
-  const hasFilters = filters.user || filters.isCompleted || filters.creationDate
+  const hasFilters = userInput || filters.isCompleted || filters.creationDate
 
   return (
     <div className="flex flex-wrap gap-3 items-end p-4 bg-gray-50 rounded border">
@@ -27,8 +39,8 @@ export function FilterBar({ filters, onChange }: Props) {
         <input
           type="text"
           placeholder="Filter by user..."
-          value={filters.user}
-          onChange={e => update('user', e.target.value)}
+          value={userInput}
+          onChange={e => setUserInput(e.target.value)}
           className="border rounded px-2 py-1 text-sm w-40"
         />
       </div>
